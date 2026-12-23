@@ -1,0 +1,4 @@
+WorldScope Analytics verification report
+
+Checks passed: 33/33
+Generated for sql/*.sql against live MySQL 8.x seeded from Data/raw/world.sql
