@@ -1,0 +1,402 @@
+# Executed against live MySQL 8.0 (worldscope-mysql) with --table formatting
+# 04_window_functions_subqueries.sql
+
+-- ---------------------------------------------------------------------------
++------+--------------------+---------------+------------+------------+
+| Code | Name               | Continent     | Population | GNP        |
++------+--------------------+---------------+------------+------------+
+| CHN  | China              | Asia          | 1277558000 |  982268.00 |
+| IND  | India              | Asia          | 1013662000 |  447114.00 |
+| USA  | United States      | North America |  278357000 | 8510700.00 |
+| IDN  | Indonesia          | Asia          |  212107000 |   84982.00 |
+| BRA  | Brazil             | South America |  170115000 |  776739.00 |
+| PAK  | Pakistan           | Asia          |  156483000 |   61289.00 |
+| RUS  | Russian Federation | Europe        |  146934000 |  276608.00 |
+| BGD  | Bangladesh         | Asia          |  129155000 |   32852.00 |
+| JPN  | Japan              | Asia          |  126714000 | 3787042.00 |
+| NGA  | Nigeria            | Africa        |  111506000 |   65707.00 |
++------+--------------------+---------------+------------+------------+
+
+-- ---------------------------------------------------------------------------
++------+----------------------------------------------+---------------+------------+-----------------+
+| Code | Name                                         | Continent     | Population | population_rank |
++------+----------------------------------------------+---------------+------------+-----------------+
+| CHN  | China                                        | Asia          | 1277558000 |               1 |
+| IND  | India                                        | Asia          | 1013662000 |               2 |
+| IDN  | Indonesia                                    | Asia          |  212107000 |               3 |
+| PAK  | Pakistan                                     | Asia          |  156483000 |               4 |
+| BGD  | Bangladesh                                   | Asia          |  129155000 |               5 |
+| RUS  | Russian Federation                           | Europe        |  146934000 |               1 |
+| DEU  | Germany                                      | Europe        |   82164700 |               2 |
+| GBR  | United Kingdom                               | Europe        |   59623400 |               3 |
+| FRA  | France                                       | Europe        |   59225700 |               4 |
+| ITA  | Italy                                        | Europe        |   57680000 |               5 |
+| USA  | United States                                | North America |  278357000 |               1 |
+| MEX  | Mexico                                       | North America |   98881000 |               2 |
+| CAN  | Canada                                       | North America |   31147000 |               3 |
+| GTM  | Guatemala                                    | North America |   11385000 |               4 |
+| CUB  | Cuba                                         | North America |   11201000 |               5 |
+| NGA  | Nigeria                                      | Africa        |  111506000 |               1 |
+| EGY  | Egypt                                        | Africa        |   68470000 |               2 |
+| ETH  | Ethiopia                                     | Africa        |   62565000 |               3 |
+| COD  | Congo, The Democratic Republic of the        | Africa        |   51654000 |               4 |
+| ZAF  | South Africa                                 | Africa        |   40377000 |               5 |
+| AUS  | Australia                                    | Oceania       |   18886000 |               1 |
+| PNG  | Papua New Guinea                             | Oceania       |    4807000 |               2 |
+| NZL  | New Zealand                                  | Oceania       |    3862000 |               3 |
+| FJI  | Fiji Islands                                 | Oceania       |     817000 |               4 |
+| SLB  | Solomon Islands                              | Oceania       |     444000 |               5 |
+| ATA  | Antarctica                                   | Antarctica    |          0 |               1 |
+| BVT  | Bouvet Island                                | Antarctica    |          0 |               1 |
+| ATF  | French Southern territories                  | Antarctica    |          0 |               1 |
+| HMD  | Heard Island and McDonald Islands            | Antarctica    |          0 |               1 |
+| SGS  | South Georgia and the South Sandwich Islands | Antarctica    |          0 |               1 |
+| BRA  | Brazil                                       | South America |  170115000 |               1 |
+| COL  | Colombia                                     | South America |   42321000 |               2 |
+| ARG  | Argentina                                    | South America |   37032000 |               3 |
+| PER  | Peru                                         | South America |   25662000 |               4 |
+| VEN  | Venezuela                                    | South America |   24170000 |               5 |
++------+----------------------------------------------+---------------+------------+-----------------+
+
+-- ---------------------------------------------------------------------------
++------+----------------------------------------------+---------------+------------+---------------------+
+| Code | Name                                         | Continent     | Population | continent_share_pct |
++------+----------------------------------------------+---------------+------------+---------------------+
+| CHN  | China                                        | Asia          | 1277558000 |               34.48 |
+| IND  | India                                        | Asia          | 1013662000 |               27.36 |
+| IDN  | Indonesia                                    | Asia          |  212107000 |                5.72 |
+| PAK  | Pakistan                                     | Asia          |  156483000 |                4.22 |
+| BGD  | Bangladesh                                   | Asia          |  129155000 |                3.49 |
+| JPN  | Japan                                        | Asia          |  126714000 |                3.42 |
+| VNM  | Vietnam                                      | Asia          |   79832000 |                2.15 |
+| PHL  | Philippines                                  | Asia          |   75967000 |                2.05 |
+| IRN  | Iran                                         | Asia          |   67702000 |                1.83 |
+| TUR  | Turkey                                       | Asia          |   66591000 |                1.80 |
+| THA  | Thailand                                     | Asia          |   61399000 |                1.66 |
+| KOR  | South Korea                                  | Asia          |   46844000 |                1.26 |
+| MMR  | Myanmar                                      | Asia          |   45611000 |                1.23 |
+| UZB  | Uzbekistan                                   | Asia          |   24318000 |                0.66 |
+| NPL  | Nepal                                        | Asia          |   23930000 |                0.65 |
+| PRK  | North Korea                                  | Asia          |   24039000 |                0.65 |
+| IRQ  | Iraq                                         | Asia          |   23115000 |                0.62 |
+| AFG  | Afghanistan                                  | Asia          |   22720000 |                0.61 |
+| MYS  | Malaysia                                     | Asia          |   22244000 |                0.60 |
+| TWN  | Taiwan                                       | Asia          |   22256000 |                0.60 |
+| SAU  | Saudi Arabia                                 | Asia          |   21607000 |                0.58 |
+| LKA  | Sri Lanka                                    | Asia          |   18827000 |                0.51 |
+| YEM  | Yemen                                        | Asia          |   18112000 |                0.49 |
+| KAZ  | Kazakstan                                    | Asia          |   16223000 |                0.44 |
+| SYR  | Syria                                        | Asia          |   16125000 |                0.44 |
+| KHM  | Cambodia                                     | Asia          |   11168000 |                0.30 |
+| AZE  | Azerbaijan                                   | Asia          |    7734000 |                0.21 |
+| HKG  | Hong Kong                                    | Asia          |    6782000 |                0.18 |
+| ISR  | Israel                                       | Asia          |    6217000 |                0.17 |
+| TJK  | Tajikistan                                   | Asia          |    6188000 |                0.17 |
+| LAO  | Laos                                         | Asia          |    5433000 |                0.15 |
+| JOR  | Jordan                                       | Asia          |    5083000 |                0.14 |
+| GEO  | Georgia                                      | Asia          |    4968000 |                0.13 |
+| KGZ  | Kyrgyzstan                                   | Asia          |    4699000 |                0.13 |
+| TKM  | Turkmenistan                                 | Asia          |    4459000 |                0.12 |
+| ARM  | Armenia                                      | Asia          |    3520000 |                0.10 |
+| SGP  | Singapore                                    | Asia          |    3567000 |                0.10 |
+| LBN  | Lebanon                                      | Asia          |    3282000 |                0.09 |
+| PSE  | Palestine                                    | Asia          |    3101000 |                0.08 |
+| MNG  | Mongolia                                     | Asia          |    2662000 |                0.07 |
+| OMN  | Oman                                         | Asia          |    2542000 |                0.07 |
+| ARE  | United Arab Emirates                         | Asia          |    2441000 |                0.07 |
+| BTN  | Bhutan                                       | Asia          |    2124000 |                0.06 |
+| KWT  | Kuwait                                       | Asia          |    1972000 |                0.05 |
+| BHR  | Bahrain                                      | Asia          |     617000 |                0.02 |
+| CYP  | Cyprus                                       | Asia          |     754700 |                0.02 |
+| TMP  | East Timor                                   | Asia          |     885000 |                0.02 |
+| QAT  | Qatar                                        | Asia          |     599000 |                0.02 |
+| BRN  | Brunei                                       | Asia          |     328000 |                0.01 |
+| MAC  | Macao                                        | Asia          |     473000 |                0.01 |
+| MDV  | Maldives                                     | Asia          |     286000 |                0.01 |
+| RUS  | Russian Federation                           | Europe        |  146934000 |               20.13 |
+| DEU  | Germany                                      | Europe        |   82164700 |               11.25 |
+| GBR  | United Kingdom                               | Europe        |   59623400 |                8.17 |
+| FRA  | France                                       | Europe        |   59225700 |                8.11 |
+| ITA  | Italy                                        | Europe        |   57680000 |                7.90 |
+| UKR  | Ukraine                                      | Europe        |   50456000 |                6.91 |
+| ESP  | Spain                                        | Europe        |   39441700 |                5.40 |
+| POL  | Poland                                       | Europe        |   38653600 |                5.29 |
+| ROM  | Romania                                      | Europe        |   22455500 |                3.08 |
+| NLD  | Netherlands                                  | Europe        |   15864000 |                2.17 |
+| YUG  | Yugoslavia                                   | Europe        |   10640000 |                1.46 |
+| GRC  | Greece                                       | Europe        |   10545700 |                1.44 |
+| CZE  | Czech Republic                               | Europe        |   10278100 |                1.41 |
+| BLR  | Belarus                                      | Europe        |   10236000 |                1.40 |
+| BEL  | Belgium                                      | Europe        |   10239000 |                1.40 |
+| HUN  | Hungary                                      | Europe        |   10043200 |                1.38 |
+| PRT  | Portugal                                     | Europe        |    9997600 |                1.37 |
+| SWE  | Sweden                                       | Europe        |    8861400 |                1.21 |
+| BGR  | Bulgaria                                     | Europe        |    8190900 |                1.12 |
+| AUT  | Austria                                      | Europe        |    8091800 |                1.11 |
+| CHE  | Switzerland                                  | Europe        |    7160400 |                0.98 |
+| SVK  | Slovakia                                     | Europe        |    5398700 |                0.74 |
+| DNK  | Denmark                                      | Europe        |    5330000 |                0.73 |
+| FIN  | Finland                                      | Europe        |    5171300 |                0.71 |
+| HRV  | Croatia                                      | Europe        |    4473000 |                0.61 |
+| NOR  | Norway                                       | Europe        |    4478500 |                0.61 |
+| MDA  | Moldova                                      | Europe        |    4380000 |                0.60 |
+| BIH  | Bosnia and Herzegovina                       | Europe        |    3972000 |                0.54 |
+| IRL  | Ireland                                      | Europe        |    3775100 |                0.52 |
+| LTU  | Lithuania                                    | Europe        |    3698500 |                0.51 |
+| ALB  | Albania                                      | Europe        |    3401200 |                0.47 |
+| LVA  | Latvia                                       | Europe        |    2424200 |                0.33 |
+| MKD  | Macedonia                                    | Europe        |    2024000 |                0.28 |
+| SVN  | Slovenia                                     | Europe        |    1987800 |                0.27 |
+| EST  | Estonia                                      | Europe        |    1439200 |                0.20 |
+| LUX  | Luxembourg                                   | Europe        |     435700 |                0.06 |
+| MLT  | Malta                                        | Europe        |     380200 |                0.05 |
+| ISL  | Iceland                                      | Europe        |     279000 |                0.04 |
+| AND  | Andorra                                      | Europe        |      78000 |                0.01 |
+| FRO  | Faroe Islands                                | Europe        |      43000 |                0.01 |
+| GIB  | Gibraltar                                    | Europe        |      25000 |                0.00 |
+| VAT  | Holy See (Vatican City State)                | Europe        |       1000 |                0.00 |
+| LIE  | Liechtenstein                                | Europe        |      32300 |                0.00 |
+| MCO  | Monaco                                       | Europe        |      34000 |                0.00 |
+| SMR  | San Marino                                   | Europe        |      27000 |                0.00 |
+| SJM  | Svalbard and Jan Mayen                       | Europe        |       3200 |                0.00 |
+| USA  | United States                                | North America |  278357000 |               57.63 |
+| MEX  | Mexico                                       | North America |   98881000 |               20.47 |
+| CAN  | Canada                                       | North America |   31147000 |                6.45 |
+| GTM  | Guatemala                                    | North America |   11385000 |                2.36 |
+| CUB  | Cuba                                         | North America |   11201000 |                2.32 |
+| DOM  | Dominican Republic                           | North America |    8495000 |                1.76 |
+| HTI  | Haiti                                        | North America |    8222000 |                1.70 |
+| HND  | Honduras                                     | North America |    6485000 |                1.34 |
+| SLV  | El Salvador                                  | North America |    6276000 |                1.30 |
+| NIC  | Nicaragua                                    | North America |    5074000 |                1.05 |
+| CRI  | Costa Rica                                   | North America |    4023000 |                0.83 |
+| PRI  | Puerto Rico                                  | North America |    3869000 |                0.80 |
+| PAN  | Panama                                       | North America |    2856000 |                0.59 |
+| JAM  | Jamaica                                      | North America |    2583000 |                0.53 |
+| TTO  | Trinidad and Tobago                          | North America |    1295000 |                0.27 |
+| GLP  | Guadeloupe                                   | North America |     456000 |                0.09 |
+| MTQ  | Martinique                                   | North America |     395000 |                0.08 |
+| BHS  | Bahamas                                      | North America |     307000 |                0.06 |
+| BRB  | Barbados                                     | North America |     270000 |                0.06 |
+| BLZ  | Belize                                       | North America |     241000 |                0.05 |
+| ANT  | Netherlands Antilles                         | North America |     217000 |                0.04 |
+| LCA  | Saint Lucia                                  | North America |     154000 |                0.03 |
+| ABW  | Aruba                                        | North America |     103000 |                0.02 |
+| GRD  | Grenada                                      | North America |      94000 |                0.02 |
+| VCT  | Saint Vincent and the Grenadines             | North America |     114000 |                0.02 |
+| VIR  | Virgin Islands, U.S.                         | North America |      93000 |                0.02 |
+| ATG  | Antigua and Barbuda                          | North America |      68000 |                0.01 |
+| BMU  | Bermuda                                      | North America |      65000 |                0.01 |
+| CYM  | Cayman Islands                               | North America |      38000 |                0.01 |
+| DMA  | Dominica                                     | North America |      71000 |                0.01 |
+| GRL  | Greenland                                    | North America |      56000 |                0.01 |
+| KNA  | Saint Kitts and Nevis                        | North America |      38000 |                0.01 |
+| AIA  | Anguilla                                     | North America |       8000 |                0.00 |
+| MSR  | Montserrat                                   | North America |      11000 |                0.00 |
+| SPM  | Saint Pierre and Miquelon                    | North America |       7000 |                0.00 |
+| TCA  | Turks and Caicos Islands                     | North America |      17000 |                0.00 |
+| VGB  | Virgin Islands, British                      | North America |      21000 |                0.00 |
+| NGA  | Nigeria                                      | Africa        |  111506000 |               14.21 |
+| EGY  | Egypt                                        | Africa        |   68470000 |                8.73 |
+| ETH  | Ethiopia                                     | Africa        |   62565000 |                7.98 |
+| COD  | Congo, The Democratic Republic of the        | Africa        |   51654000 |                6.58 |
+| ZAF  | South Africa                                 | Africa        |   40377000 |                5.15 |
+| TZA  | Tanzania                                     | Africa        |   33517000 |                4.27 |
+| DZA  | Algeria                                      | Africa        |   31471000 |                4.01 |
+| KEN  | Kenya                                        | Africa        |   30080000 |                3.83 |
+| SDN  | Sudan                                        | Africa        |   29490000 |                3.76 |
+| MAR  | Morocco                                      | Africa        |   28351000 |                3.61 |
+| UGA  | Uganda                                       | Africa        |   21778000 |                2.78 |
+| GHA  | Ghana                                        | Africa        |   20212000 |                2.58 |
+| MOZ  | Mozambique                                   | Africa        |   19680000 |                2.51 |
+| MDG  | Madagascar                                   | Africa        |   15942000 |                2.03 |
+| CMR  | Cameroon                                     | Africa        |   15085000 |                1.92 |
+| CIV  | Côte d’Ivoire                                | Africa        |   14786000 |                1.88 |
+| AGO  | Angola                                       | Africa        |   12878000 |                1.64 |
+| BFA  | Burkina Faso                                 | Africa        |   11937000 |                1.52 |
+| ZWE  | Zimbabwe                                     | Africa        |   11669000 |                1.49 |
+| MLI  | Mali                                         | Africa        |   11234000 |                1.43 |
+| MWI  | Malawi                                       | Africa        |   10925000 |                1.39 |
+| NER  | Niger                                        | Africa        |   10730000 |                1.37 |
+| SOM  | Somalia                                      | Africa        |   10097000 |                1.29 |
+| TUN  | Tunisia                                      | Africa        |    9586000 |                1.22 |
+| SEN  | Senegal                                      | Africa        |    9481000 |                1.21 |
+| ZMB  | Zambia                                       | Africa        |    9169000 |                1.17 |
+| RWA  | Rwanda                                       | Africa        |    7733000 |                0.99 |
+| TCD  | Chad                                         | Africa        |    7651000 |                0.98 |
+| GIN  | Guinea                                       | Africa        |    7430000 |                0.95 |
+| BDI  | Burundi                                      | Africa        |    6695000 |                0.85 |
+| BEN  | Benin                                        | Africa        |    6097000 |                0.78 |
+| LBY  | Libyan Arab Jamahiriya                       | Africa        |    5605000 |                0.71 |
+| SLE  | Sierra Leone                                 | Africa        |    4854000 |                0.62 |
+| TGO  | Togo                                         | Africa        |    4629000 |                0.59 |
+| ERI  | Eritrea                                      | Africa        |    3850000 |                0.49 |
+| CAF  | Central African Republic                     | Africa        |    3615000 |                0.46 |
+| LBR  | Liberia                                      | Africa        |    3154000 |                0.40 |
+| COG  | Congo                                        | Africa        |    2943000 |                0.38 |
+| MRT  | Mauritania                                   | Africa        |    2670000 |                0.34 |
+| LSO  | Lesotho                                      | Africa        |    2153000 |                0.27 |
+| NAM  | Namibia                                      | Africa        |    1726000 |                0.22 |
+| BWA  | Botswana                                     | Africa        |    1622000 |                0.21 |
+| GMB  | Gambia                                       | Africa        |    1305000 |                0.17 |
+| GAB  | Gabon                                        | Africa        |    1226000 |                0.16 |
+| GNB  | Guinea-Bissau                                | Africa        |    1213000 |                0.15 |
+| MUS  | Mauritius                                    | Africa        |    1158000 |                0.15 |
+| SWZ  | Swaziland                                    | Africa        |    1008000 |                0.13 |
+| REU  | Réunion                                      | Africa        |     699000 |                0.09 |
+| DJI  | Djibouti                                     | Africa        |     638000 |                0.08 |
+| COM  | Comoros                                      | Africa        |     578000 |                0.07 |
+| GNQ  | Equatorial Guinea                            | Africa        |     453000 |                0.06 |
+| CPV  | Cape Verde                                   | Africa        |     428000 |                0.05 |
+| ESH  | Western Sahara                               | Africa        |     293000 |                0.04 |
+| MYT  | Mayotte                                      | Africa        |     149000 |                0.02 |
+| STP  | Sao Tome and Principe                        | Africa        |     147000 |                0.02 |
+| SYC  | Seychelles                                   | Africa        |      77000 |                0.01 |
+| IOT  | British Indian Ocean Territory               | Africa        |          0 |                0.00 |
+| SHN  | Saint Helena                                 | Africa        |       6000 |                0.00 |
+| AUS  | Australia                                    | Oceania       |   18886000 |               62.12 |
+| PNG  | Papua New Guinea                             | Oceania       |    4807000 |               15.81 |
+| NZL  | New Zealand                                  | Oceania       |    3862000 |               12.70 |
+| FJI  | Fiji Islands                                 | Oceania       |     817000 |                2.69 |
+| SLB  | Solomon Islands                              | Oceania       |     444000 |                1.46 |
+| PYF  | French Polynesia                             | Oceania       |     235000 |                0.77 |
+| NCL  | New Caledonia                                | Oceania       |     214000 |                0.70 |
+| VUT  | Vanuatu                                      | Oceania       |     190000 |                0.62 |
+| WSM  | Samoa                                        | Oceania       |     180000 |                0.59 |
+| GUM  | Guam                                         | Oceania       |     168000 |                0.55 |
+| FSM  | Micronesia, Federated States of              | Oceania       |     119000 |                0.39 |
+| TON  | Tonga                                        | Oceania       |      99000 |                0.33 |
+| KIR  | Kiribati                                     | Oceania       |      83000 |                0.27 |
+| MNP  | Northern Mariana Islands                     | Oceania       |      78000 |                0.26 |
+| ASM  | American Samoa                               | Oceania       |      68000 |                0.22 |
+| MHL  | Marshall Islands                             | Oceania       |      64000 |                0.21 |
+| COK  | Cook Islands                                 | Oceania       |      20000 |                0.07 |
+| PLW  | Palau                                        | Oceania       |      19000 |                0.06 |
+| WLF  | Wallis and Futuna                            | Oceania       |      15000 |                0.05 |
+| NRU  | Nauru                                        | Oceania       |      12000 |                0.04 |
+| TUV  | Tuvalu                                       | Oceania       |      12000 |                0.04 |
+| CXR  | Christmas Island                             | Oceania       |       2500 |                0.01 |
+| NIU  | Niue                                         | Oceania       |       2000 |                0.01 |
+| NFK  | Norfolk Island                               | Oceania       |       2000 |                0.01 |
+| TKL  | Tokelau                                      | Oceania       |       2000 |                0.01 |
+| CCK  | Cocos (Keeling) Islands                      | Oceania       |        600 |                0.00 |
+| PCN  | Pitcairn                                     | Oceania       |         50 |                0.00 |
+| UMI  | United States Minor Outlying Islands         | Oceania       |          0 |                0.00 |
+| ATA  | Antarctica                                   | Antarctica    |          0 |                0.00 |
+| BVT  | Bouvet Island                                | Antarctica    |          0 |                0.00 |
+| ATF  | French Southern territories                  | Antarctica    |          0 |                0.00 |
+| HMD  | Heard Island and McDonald Islands            | Antarctica    |          0 |                0.00 |
+| SGS  | South Georgia and the South Sandwich Islands | Antarctica    |          0 |                0.00 |
+| BRA  | Brazil                                       | South America |  170115000 |               49.20 |
+| COL  | Colombia                                     | South America |   42321000 |               12.24 |
+| ARG  | Argentina                                    | South America |   37032000 |               10.71 |
+| PER  | Peru                                         | South America |   25662000 |                7.42 |
+| VEN  | Venezuela                                    | South America |   24170000 |                6.99 |
+| CHL  | Chile                                        | South America |   15211000 |                4.40 |
+| ECU  | Ecuador                                      | South America |   12646000 |                3.66 |
+| BOL  | Bolivia                                      | South America |    8329000 |                2.41 |
+| PRY  | Paraguay                                     | South America |    5496000 |                1.59 |
+| URY  | Uruguay                                      | South America |    3337000 |                0.97 |
+| GUY  | Guyana                                       | South America |     861000 |                0.25 |
+| SUR  | Suriname                                     | South America |     417000 |                0.12 |
+| GUF  | French Guiana                                | South America |     181000 |                0.05 |
+| FLK  | Falkland Islands                             | South America |       2000 |                0.00 |
++------+----------------------------------------------+---------------+------------+---------------------+
+
+-- ---------------------------------------------------------------------------
++------+---------------------------------------+---------------+------------+---------------+
+| Code | Name                                  | Continent     | Population | continent_avg |
++------+---------------------------------------+---------------+------------+---------------+
+| CHN  | China                                 | Asia          | 1277558000 |      72647563 |
+| IND  | India                                 | Asia          | 1013662000 |      72647563 |
+| IDN  | Indonesia                             | Asia          |  212107000 |      72647563 |
+| PAK  | Pakistan                              | Asia          |  156483000 |      72647563 |
+| BGD  | Bangladesh                            | Asia          |  129155000 |      72647563 |
+| JPN  | Japan                                 | Asia          |  126714000 |      72647563 |
+| VNM  | Vietnam                               | Asia          |   79832000 |      72647563 |
+| PHL  | Philippines                           | Asia          |   75967000 |      72647563 |
+| RUS  | Russian Federation                    | Europe        |  146934000 |      15871187 |
+| DEU  | Germany                               | Europe        |   82164700 |      15871187 |
+| GBR  | United Kingdom                        | Europe        |   59623400 |      15871187 |
+| FRA  | France                                | Europe        |   59225700 |      15871187 |
+| ITA  | Italy                                 | Europe        |   57680000 |      15871187 |
+| UKR  | Ukraine                               | Europe        |   50456000 |      15871187 |
+| ESP  | Spain                                 | Europe        |   39441700 |      15871187 |
+| POL  | Poland                                | Europe        |   38653600 |      15871187 |
+| ROM  | Romania                               | Europe        |   22455500 |      15871187 |
+| USA  | United States                         | North America |  278357000 |      13053865 |
+| MEX  | Mexico                                | North America |   98881000 |      13053865 |
+| CAN  | Canada                                | North America |   31147000 |      13053865 |
+| NGA  | Nigeria                               | Africa        |  111506000 |      13525431 |
+| EGY  | Egypt                                 | Africa        |   68470000 |      13525431 |
+| ETH  | Ethiopia                              | Africa        |   62565000 |      13525431 |
+| COD  | Congo, The Democratic Republic of the | Africa        |   51654000 |      13525431 |
+| ZAF  | South Africa                          | Africa        |   40377000 |      13525431 |
+| TZA  | Tanzania                              | Africa        |   33517000 |      13525431 |
+| DZA  | Algeria                               | Africa        |   31471000 |      13525431 |
+| KEN  | Kenya                                 | Africa        |   30080000 |      13525431 |
+| SDN  | Sudan                                 | Africa        |   29490000 |      13525431 |
+| MAR  | Morocco                               | Africa        |   28351000 |      13525431 |
+| UGA  | Uganda                                | Africa        |   21778000 |      13525431 |
+| GHA  | Ghana                                 | Africa        |   20212000 |      13525431 |
+| MOZ  | Mozambique                            | Africa        |   19680000 |      13525431 |
+| MDG  | Madagascar                            | Africa        |   15942000 |      13525431 |
+| CMR  | Cameroon                              | Africa        |   15085000 |      13525431 |
+| CIV  | Côte d’Ivoire                         | Africa        |   14786000 |      13525431 |
+| AUS  | Australia                             | Oceania       |   18886000 |       1085755 |
+| PNG  | Papua New Guinea                      | Oceania       |    4807000 |       1085755 |
+| NZL  | New Zealand                           | Oceania       |    3862000 |       1085755 |
+| BRA  | Brazil                                | South America |  170115000 |      24698571 |
+| COL  | Colombia                              | South America |   42321000 |      24698571 |
+| ARG  | Argentina                             | South America |   37032000 |      24698571 |
+| PER  | Peru                                  | South America |   25662000 |      24698571 |
++------+---------------------------------------+---------------+------------+---------------+
+
+-- ---------------------------------------------------------------------------
++------+---------------------------------------+---------------+------------+---------------+----------------+
+| Code | Name                                  | Continent     | Population | continent_avg | surplus_vs_avg |
++------+---------------------------------------+---------------+------------+---------------+----------------+
+| CHN  | China                                 | Asia          | 1277558000 |      72647563 |     1204910437 |
+| IND  | India                                 | Asia          | 1013662000 |      72647563 |      941014437 |
+| IDN  | Indonesia                             | Asia          |  212107000 |      72647563 |      139459437 |
+| PAK  | Pakistan                              | Asia          |  156483000 |      72647563 |       83835437 |
+| BGD  | Bangladesh                            | Asia          |  129155000 |      72647563 |       56507437 |
+| JPN  | Japan                                 | Asia          |  126714000 |      72647563 |       54066437 |
+| VNM  | Vietnam                               | Asia          |   79832000 |      72647563 |        7184437 |
+| PHL  | Philippines                           | Asia          |   75967000 |      72647563 |        3319437 |
+| RUS  | Russian Federation                    | Europe        |  146934000 |      15871187 |      131062813 |
+| DEU  | Germany                               | Europe        |   82164700 |      15871187 |       66293513 |
+| GBR  | United Kingdom                        | Europe        |   59623400 |      15871187 |       43752213 |
+| FRA  | France                                | Europe        |   59225700 |      15871187 |       43354513 |
+| ITA  | Italy                                 | Europe        |   57680000 |      15871187 |       41808813 |
+| UKR  | Ukraine                               | Europe        |   50456000 |      15871187 |       34584813 |
+| ESP  | Spain                                 | Europe        |   39441700 |      15871187 |       23570513 |
+| POL  | Poland                                | Europe        |   38653600 |      15871187 |       22782413 |
+| ROM  | Romania                               | Europe        |   22455500 |      15871187 |        6584313 |
+| USA  | United States                         | North America |  278357000 |      13053865 |      265303135 |
+| MEX  | Mexico                                | North America |   98881000 |      13053865 |       85827135 |
+| CAN  | Canada                                | North America |   31147000 |      13053865 |       18093135 |
+| NGA  | Nigeria                               | Africa        |  111506000 |      13525431 |       97980569 |
+| EGY  | Egypt                                 | Africa        |   68470000 |      13525431 |       54944569 |
+| ETH  | Ethiopia                              | Africa        |   62565000 |      13525431 |       49039569 |
+| COD  | Congo, The Democratic Republic of the | Africa        |   51654000 |      13525431 |       38128569 |
+| ZAF  | South Africa                          | Africa        |   40377000 |      13525431 |       26851569 |
+| TZA  | Tanzania                              | Africa        |   33517000 |      13525431 |       19991569 |
+| DZA  | Algeria                               | Africa        |   31471000 |      13525431 |       17945569 |
+| KEN  | Kenya                                 | Africa        |   30080000 |      13525431 |       16554569 |
+| SDN  | Sudan                                 | Africa        |   29490000 |      13525431 |       15964569 |
+| MAR  | Morocco                               | Africa        |   28351000 |      13525431 |       14825569 |
+| UGA  | Uganda                                | Africa        |   21778000 |      13525431 |        8252569 |
+| GHA  | Ghana                                 | Africa        |   20212000 |      13525431 |        6686569 |
+| MOZ  | Mozambique                            | Africa        |   19680000 |      13525431 |        6154569 |
+| MDG  | Madagascar                            | Africa        |   15942000 |      13525431 |        2416569 |
+| CMR  | Cameroon                              | Africa        |   15085000 |      13525431 |        1559569 |
+| CIV  | Côte d’Ivoire                         | Africa        |   14786000 |      13525431 |        1260569 |
+| AUS  | Australia                             | Oceania       |   18886000 |       1085755 |       17800245 |
+| PNG  | Papua New Guinea                      | Oceania       |    4807000 |       1085755 |        3721245 |
+| NZL  | New Zealand                           | Oceania       |    3862000 |       1085755 |        2776245 |
+| BRA  | Brazil                                | South America |  170115000 |      24698571 |      145416429 |
+| COL  | Colombia                              | South America |   42321000 |      24698571 |       17622429 |
+| ARG  | Argentina                             | South America |   37032000 |      24698571 |       12333429 |
+| PER  | Peru                                  | South America |   25662000 |      24698571 |         963429 |
++------+---------------------------------------+---------------+------------+---------------+----------------+

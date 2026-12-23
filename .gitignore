@@ -1,0 +1,14 @@
+# Root-level
+.venv/
+node_modules/
+.next/
+out/
+.DS_Store
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Local Netlify folder
+.netlify

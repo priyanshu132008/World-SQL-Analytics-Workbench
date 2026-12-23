@@ -1,0 +1,335 @@
+# Executed against live MySQL 8.0 (worldscope-mysql) with --table formatting
+# 05_stored_procedures.sql
+
+-- 5.1 — Asia roster (51 rows, China first)
++------+----------------------+---------------------------+------------+----------------+------------+
+| Code | Name                 | Region                    | Population | LifeExpectancy | GNP        |
++------+----------------------+---------------------------+------------+----------------+------------+
+| CHN  | China                | Eastern Asia              | 1277558000 |           71.4 |  982268.00 |
+| IND  | India                | Southern and Central Asia | 1013662000 |           62.5 |  447114.00 |
+| IDN  | Indonesia            | Southeast Asia            |  212107000 |           68.0 |   84982.00 |
+| PAK  | Pakistan             | Southern and Central Asia |  156483000 |           61.1 |   61289.00 |
+| BGD  | Bangladesh           | Southern and Central Asia |  129155000 |           60.2 |   32852.00 |
+| JPN  | Japan                | Eastern Asia              |  126714000 |           80.7 | 3787042.00 |
+| VNM  | Vietnam              | Southeast Asia            |   79832000 |           69.3 |   21929.00 |
+| PHL  | Philippines          | Southeast Asia            |   75967000 |           67.5 |   65107.00 |
+| IRN  | Iran                 | Southern and Central Asia |   67702000 |           69.7 |  195746.00 |
+| TUR  | Turkey               | Middle East               |   66591000 |           71.0 |  210721.00 |
+| THA  | Thailand             | Southeast Asia            |   61399000 |           68.6 |  116416.00 |
+| KOR  | South Korea          | Eastern Asia              |   46844000 |           74.4 |  320749.00 |
+| MMR  | Myanmar              | Southeast Asia            |   45611000 |           54.9 |  180375.00 |
+| UZB  | Uzbekistan           | Southern and Central Asia |   24318000 |           63.7 |   14194.00 |
+| PRK  | North Korea          | Eastern Asia              |   24039000 |           70.7 |    5332.00 |
+| NPL  | Nepal                | Southern and Central Asia |   23930000 |           57.8 |    4768.00 |
+| IRQ  | Iraq                 | Middle East               |   23115000 |           66.5 |   11500.00 |
+| AFG  | Afghanistan          | Southern and Central Asia |   22720000 |           45.9 |    5976.00 |
+| TWN  | Taiwan               | Eastern Asia              |   22256000 |           76.4 |  256254.00 |
+| MYS  | Malaysia             | Southeast Asia            |   22244000 |           70.8 |   69213.00 |
+| SAU  | Saudi Arabia         | Middle East               |   21607000 |           67.8 |  137635.00 |
+| LKA  | Sri Lanka            | Southern and Central Asia |   18827000 |           71.8 |   15706.00 |
+| YEM  | Yemen                | Middle East               |   18112000 |           59.8 |    6041.00 |
+| KAZ  | Kazakstan            | Southern and Central Asia |   16223000 |           63.2 |   24375.00 |
+| SYR  | Syria                | Middle East               |   16125000 |           68.5 |   65984.00 |
+| KHM  | Cambodia             | Southeast Asia            |   11168000 |           56.5 |    5121.00 |
+| AZE  | Azerbaijan           | Middle East               |    7734000 |           62.9 |    4127.00 |
+| HKG  | Hong Kong            | Eastern Asia              |    6782000 |           79.5 |  166448.00 |
+| ISR  | Israel               | Middle East               |    6217000 |           78.6 |   97477.00 |
+| TJK  | Tajikistan           | Southern and Central Asia |    6188000 |           64.1 |    1990.00 |
+| LAO  | Laos                 | Southeast Asia            |    5433000 |           53.1 |    1292.00 |
+| JOR  | Jordan               | Middle East               |    5083000 |           77.4 |    7526.00 |
+| GEO  | Georgia              | Middle East               |    4968000 |           64.5 |    6064.00 |
+| KGZ  | Kyrgyzstan           | Southern and Central Asia |    4699000 |           63.4 |    1626.00 |
+| TKM  | Turkmenistan         | Southern and Central Asia |    4459000 |           60.9 |    4397.00 |
+| SGP  | Singapore            | Southeast Asia            |    3567000 |           80.1 |   86503.00 |
+| ARM  | Armenia              | Middle East               |    3520000 |           66.4 |    1813.00 |
+| LBN  | Lebanon              | Middle East               |    3282000 |           71.3 |   17121.00 |
+| PSE  | Palestine            | Middle East               |    3101000 |           71.4 |    4173.00 |
+| MNG  | Mongolia             | Eastern Asia              |    2662000 |           67.3 |    1043.00 |
+| OMN  | Oman                 | Middle East               |    2542000 |           71.8 |   16904.00 |
+| ARE  | United Arab Emirates | Middle East               |    2441000 |           74.1 |   37966.00 |
+| BTN  | Bhutan               | Southern and Central Asia |    2124000 |           52.4 |     372.00 |
+| KWT  | Kuwait               | Middle East               |    1972000 |           76.1 |   27037.00 |
+| TMP  | East Timor           | Southeast Asia            |     885000 |           46.0 |       0.00 |
+| CYP  | Cyprus               | Middle East               |     754700 |           76.7 |    9333.00 |
+| BHR  | Bahrain              | Middle East               |     617000 |           73.0 |    6366.00 |
+| QAT  | Qatar                | Middle East               |     599000 |           72.4 |    9472.00 |
+| MAC  | Macao                | Eastern Asia              |     473000 |           81.6 |    5749.00 |
+| BRN  | Brunei               | Southeast Asia            |     328000 |           73.6 |   11705.00 |
+| MDV  | Maldives             | Southern and Central Asia |     286000 |           62.2 |     199.00 |
++------+----------------------+---------------------------+------------+----------------+------------+
+
+-- 5.2 — India's five largest cities
++------+--------------------+----------------+------------+
+| ID   | City               | District       | Population |
++------+--------------------+----------------+------------+
+| 1024 | Mumbai (Bombay)    | Maharashtra    |   10500000 |
+| 1025 | Delhi              | Delhi          |    7206704 |
+| 1026 | Calcutta [Kolkata] | West Bengali   |    4399819 |
+| 1027 | Chennai (Madras)   | Tamil Nadu     |    3841396 |
+| 1028 | Hyderabad          | Andhra Pradesh |    2964638 |
++------+--------------------+----------------+------------+
+
+-- 5.3 — world roster (239 rows, 49 zero-official-language countries)
++------+----------------------------------------------+-------------------------+
+| Code | Country                                      | official_language_count |
++------+----------------------------------------------+-------------------------+
+| ZAF  | South Africa                                 |                       4 |
+| CHE  | Switzerland                                  |                       4 |
+| BEL  | Belgium                                      |                       3 |
+| BOL  | Bolivia                                      |                       3 |
+| LUX  | Luxembourg                                   |                       3 |
+| PER  | Peru                                         |                       3 |
+| SGP  | Singapore                                    |                       3 |
+| VUT  | Vanuatu                                      |                       3 |
+| AFG  | Afghanistan                                  |                       2 |
+| ASM  | American Samoa                               |                       2 |
+| BLR  | Belarus                                      |                       2 |
+| BDI  | Burundi                                      |                       2 |
+| CAN  | Canada                                       |                       2 |
+| CYP  | Cyprus                                       |                       2 |
+| FRO  | Faroe Islands                                |                       2 |
+| FIN  | Finland                                      |                       2 |
+| GRL  | Greenland                                    |                       2 |
+| GUM  | Guam                                         |                       2 |
+| IRL  | Ireland                                      |                       2 |
+| ISR  | Israel                                       |                       2 |
+| KGZ  | Kyrgyzstan                                   |                       2 |
+| LSO  | Lesotho                                      |                       2 |
+| MDG  | Madagascar                                   |                       2 |
+| MLT  | Malta                                        |                       2 |
+| MHL  | Marshall Islands                             |                       2 |
+| NRU  | Nauru                                        |                       2 |
+| ANT  | Netherlands Antilles                         |                       2 |
+| PLW  | Palau                                        |                       2 |
+| PRY  | Paraguay                                     |                       2 |
+| ROM  | Romania                                      |                       2 |
+| RWA  | Rwanda                                       |                       2 |
+| WSM  | Samoa                                        |                       2 |
+| SYC  | Seychelles                                   |                       2 |
+| SOM  | Somalia                                      |                       2 |
+| LKA  | Sri Lanka                                    |                       2 |
+| TGO  | Togo                                         |                       2 |
+| TON  | Tonga                                        |                       2 |
+| TUV  | Tuvalu                                       |                       2 |
+| ALB  | Albania                                      |                       1 |
+| DZA  | Algeria                                      |                       1 |
+| AND  | Andorra                                      |                       1 |
+| AIA  | Anguilla                                     |                       1 |
+| ATG  | Antigua and Barbuda                          |                       1 |
+| ARG  | Argentina                                    |                       1 |
+| ARM  | Armenia                                      |                       1 |
+| ABW  | Aruba                                        |                       1 |
+| AUS  | Australia                                    |                       1 |
+| AUT  | Austria                                      |                       1 |
+| AZE  | Azerbaijan                                   |                       1 |
+| BHR  | Bahrain                                      |                       1 |
+| BGD  | Bangladesh                                   |                       1 |
+| BRB  | Barbados                                     |                       1 |
+| BLZ  | Belize                                       |                       1 |
+| BMU  | Bermuda                                      |                       1 |
+| BTN  | Bhutan                                       |                       1 |
+| BIH  | Bosnia and Herzegovina                       |                       1 |
+| BRA  | Brazil                                       |                       1 |
+| BRN  | Brunei                                       |                       1 |
+| BGR  | Bulgaria                                     |                       1 |
+| KHM  | Cambodia                                     |                       1 |
+| CPV  | Cape Verde                                   |                       1 |
+| CYM  | Cayman Islands                               |                       1 |
+| TCD  | Chad                                         |                       1 |
+| CHL  | Chile                                        |                       1 |
+| CHN  | China                                        |                       1 |
+| CXR  | Christmas Island                             |                       1 |
+| CCK  | Cocos (Keeling) Islands                      |                       1 |
+| COL  | Colombia                                     |                       1 |
+| COM  | Comoros                                      |                       1 |
+| COK  | Cook Islands                                 |                       1 |
+| CRI  | Costa Rica                                   |                       1 |
+| HRV  | Croatia                                      |                       1 |
+| CUB  | Cuba                                         |                       1 |
+| CZE  | Czech Republic                               |                       1 |
+| DNK  | Denmark                                      |                       1 |
+| DJI  | Djibouti                                     |                       1 |
+| DOM  | Dominican Republic                           |                       1 |
+| TMP  | East Timor                                   |                       1 |
+| ECU  | Ecuador                                      |                       1 |
+| EGY  | Egypt                                        |                       1 |
+| SLV  | El Salvador                                  |                       1 |
+| ERI  | Eritrea                                      |                       1 |
+| EST  | Estonia                                      |                       1 |
+| FLK  | Falkland Islands                             |                       1 |
+| FJI  | Fiji Islands                                 |                       1 |
+| FRA  | France                                       |                       1 |
+| PYF  | French Polynesia                             |                       1 |
+| GEO  | Georgia                                      |                       1 |
+| DEU  | Germany                                      |                       1 |
+| GIB  | Gibraltar                                    |                       1 |
+| GRC  | Greece                                       |                       1 |
+| GLP  | Guadeloupe                                   |                       1 |
+| GTM  | Guatemala                                    |                       1 |
+| GNB  | Guinea-Bissau                                |                       1 |
+| HTI  | Haiti                                        |                       1 |
+| VAT  | Holy See (Vatican City State)                |                       1 |
+| HND  | Honduras                                     |                       1 |
+| HKG  | Hong Kong                                    |                       1 |
+| HUN  | Hungary                                      |                       1 |
+| ISL  | Iceland                                      |                       1 |
+| IND  | India                                        |                       1 |
+| IDN  | Indonesia                                    |                       1 |
+| IRN  | Iran                                         |                       1 |
+| IRQ  | Iraq                                         |                       1 |
+| ITA  | Italy                                        |                       1 |
+| JPN  | Japan                                        |                       1 |
+| JOR  | Jordan                                       |                       1 |
+| KAZ  | Kazakstan                                    |                       1 |
+| KIR  | Kiribati                                     |                       1 |
+| KWT  | Kuwait                                       |                       1 |
+| LAO  | Laos                                         |                       1 |
+| LVA  | Latvia                                       |                       1 |
+| LBN  | Lebanon                                      |                       1 |
+| LBY  | Libyan Arab Jamahiriya                       |                       1 |
+| LIE  | Liechtenstein                                |                       1 |
+| LTU  | Lithuania                                    |                       1 |
+| MAC  | Macao                                        |                       1 |
+| MKD  | Macedonia                                    |                       1 |
+| MWI  | Malawi                                       |                       1 |
+| MYS  | Malaysia                                     |                       1 |
+| MDV  | Maldives                                     |                       1 |
+| MTQ  | Martinique                                   |                       1 |
+| MYT  | Mayotte                                      |                       1 |
+| MEX  | Mexico                                       |                       1 |
+| MDA  | Moldova                                      |                       1 |
+| MCO  | Monaco                                       |                       1 |
+| MNG  | Mongolia                                     |                       1 |
+| MSR  | Montserrat                                   |                       1 |
+| MAR  | Morocco                                      |                       1 |
+| MMR  | Myanmar                                      |                       1 |
+| NPL  | Nepal                                        |                       1 |
+| NLD  | Netherlands                                  |                       1 |
+| NCL  | New Caledonia                                |                       1 |
+| NZL  | New Zealand                                  |                       1 |
+| NIC  | Nicaragua                                    |                       1 |
+| NIU  | Niue                                         |                       1 |
+| NFK  | Norfolk Island                               |                       1 |
+| PRK  | North Korea                                  |                       1 |
+| MNP  | Northern Mariana Islands                     |                       1 |
+| NOR  | Norway                                       |                       1 |
+| OMN  | Oman                                         |                       1 |
+| PAK  | Pakistan                                     |                       1 |
+| PAN  | Panama                                       |                       1 |
+| PHL  | Philippines                                  |                       1 |
+| POL  | Poland                                       |                       1 |
+| PRT  | Portugal                                     |                       1 |
+| PRI  | Puerto Rico                                  |                       1 |
+| QAT  | Qatar                                        |                       1 |
+| RUS  | Russian Federation                           |                       1 |
+| SHN  | Saint Helena                                 |                       1 |
+| KNA  | Saint Kitts and Nevis                        |                       1 |
+| LCA  | Saint Lucia                                  |                       1 |
+| SPM  | Saint Pierre and Miquelon                    |                       1 |
+| VCT  | Saint Vincent and the Grenadines             |                       1 |
+| SMR  | San Marino                                   |                       1 |
+| SAU  | Saudi Arabia                                 |                       1 |
+| SEN  | Senegal                                      |                       1 |
+| SVK  | Slovakia                                     |                       1 |
+| SVN  | Slovenia                                     |                       1 |
+| KOR  | South Korea                                  |                       1 |
+| ESP  | Spain                                        |                       1 |
+| SDN  | Sudan                                        |                       1 |
+| SJM  | Svalbard and Jan Mayen                       |                       1 |
+| SWZ  | Swaziland                                    |                       1 |
+| SWE  | Sweden                                       |                       1 |
+| SYR  | Syria                                        |                       1 |
+| TWN  | Taiwan                                       |                       1 |
+| TJK  | Tajikistan                                   |                       1 |
+| TZA  | Tanzania                                     |                       1 |
+| THA  | Thailand                                     |                       1 |
+| TKL  | Tokelau                                      |                       1 |
+| TUN  | Tunisia                                      |                       1 |
+| TUR  | Turkey                                       |                       1 |
+| TKM  | Turkmenistan                                 |                       1 |
+| TCA  | Turks and Caicos Islands                     |                       1 |
+| UKR  | Ukraine                                      |                       1 |
+| ARE  | United Arab Emirates                         |                       1 |
+| GBR  | United Kingdom                               |                       1 |
+| USA  | United States                                |                       1 |
+| UMI  | United States Minor Outlying Islands         |                       1 |
+| URY  | Uruguay                                      |                       1 |
+| UZB  | Uzbekistan                                   |                       1 |
+| VEN  | Venezuela                                    |                       1 |
+| VNM  | Vietnam                                      |                       1 |
+| VGB  | Virgin Islands, British                      |                       1 |
+| VIR  | Virgin Islands, U.S.                         |                       1 |
+| ESH  | Western Sahara                               |                       1 |
+| YEM  | Yemen                                        |                       1 |
+| YUG  | Yugoslavia                                   |                       1 |
+| ZWE  | Zimbabwe                                     |                       1 |
+| AGO  | Angola                                       |                       0 |
+| ATA  | Antarctica                                   |                       0 |
+| BHS  | Bahamas                                      |                       0 |
+| BEN  | Benin                                        |                       0 |
+| BWA  | Botswana                                     |                       0 |
+| BVT  | Bouvet Island                                |                       0 |
+| IOT  | British Indian Ocean Territory               |                       0 |
+| BFA  | Burkina Faso                                 |                       0 |
+| CMR  | Cameroon                                     |                       0 |
+| CAF  | Central African Republic                     |                       0 |
+| COG  | Congo                                        |                       0 |
+| COD  | Congo, The Democratic Republic of the        |                       0 |
+| CIV  | Côte d’Ivoire                                |                       0 |
+| DMA  | Dominica                                     |                       0 |
+| GNQ  | Equatorial Guinea                            |                       0 |
+| ETH  | Ethiopia                                     |                       0 |
+| GUF  | French Guiana                                |                       0 |
+| ATF  | French Southern territories                  |                       0 |
+| GAB  | Gabon                                        |                       0 |
+| GMB  | Gambia                                       |                       0 |
+| GHA  | Ghana                                        |                       0 |
+| GRD  | Grenada                                      |                       0 |
+| GIN  | Guinea                                       |                       0 |
+| GUY  | Guyana                                       |                       0 |
+| HMD  | Heard Island and McDonald Islands            |                       0 |
+| JAM  | Jamaica                                      |                       0 |
+| KEN  | Kenya                                        |                       0 |
+| LBR  | Liberia                                      |                       0 |
+| MLI  | Mali                                         |                       0 |
+| MRT  | Mauritania                                   |                       0 |
+| MUS  | Mauritius                                    |                       0 |
+| FSM  | Micronesia, Federated States of              |                       0 |
+| MOZ  | Mozambique                                   |                       0 |
+| NAM  | Namibia                                      |                       0 |
+| NER  | Niger                                        |                       0 |
+| NGA  | Nigeria                                      |                       0 |
+| PSE  | Palestine                                    |                       0 |
+| PNG  | Papua New Guinea                             |                       0 |
+| PCN  | Pitcairn                                     |                       0 |
+| REU  | Réunion                                      |                       0 |
+| STP  | Sao Tome and Principe                        |                       0 |
+| SLE  | Sierra Leone                                 |                       0 |
+| SLB  | Solomon Islands                              |                       0 |
+| SGS  | South Georgia and the South Sandwich Islands |                       0 |
+| SUR  | Suriname                                     |                       0 |
+| TTO  | Trinidad and Tobago                          |                       0 |
+| UGA  | Uganda                                       |                       0 |
+| WLF  | Wallis and Futuna                            |                       0 |
+| ZMB  | Zambia                                       |                       0 |
++------+----------------------------------------------+-------------------------+
+
+-- 5.3 — single country: Switzerland must count 4 official languages
++------+-------------+-------------------------+
+| Code | Country     | official_language_count |
++------+-------------+-------------------------+
+| CHE  | Switzerland |                       4 |
++------+-------------+-------------------------+
+
+-- 5.4 — continent KPI feed
++---------------+-----------+------------------+------------------------+------------------------+------------------------+
+| Continent     | countries | total_population | avg_country_population | max_country_population | min_country_population |
++---------------+-----------+------------------+------------------------+------------------------+------------------------+
+| Asia          |        51 |       3705025700 |               72647563 |             1277558000 |                 286000 |
+| Africa        |        58 |        784475000 |               13525431 |              111506000 |                      0 |
+| Europe        |        46 |        730074600 |               15871187 |              146934000 |                   1000 |
+| North America |        37 |        482993000 |               13053865 |              278357000 |                   7000 |
+| South America |        14 |        345780000 |               24698571 |              170115000 |                   2000 |
+| Oceania       |        28 |         30401150 |                1085755 |               18886000 |                      0 |
+| Antarctica    |         5 |                0 |                      0 |                      0 |                      0 |
++---------------+-----------+------------------+------------------------+------------------------+------------------------+
