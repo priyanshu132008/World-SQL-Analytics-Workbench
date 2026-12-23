@@ -12,3 +12,6 @@ out/
 
 # Local Netlify folder
 .netlify
+# Internal planning notes — not part of the submission
+CLAUDE.MD
+CONTEXT.MD
