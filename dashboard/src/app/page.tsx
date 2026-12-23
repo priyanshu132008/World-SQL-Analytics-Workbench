@@ -42,7 +42,7 @@ export default async function GlobalOverviewPage() {
           ]}
           rows={data.continents.map((row) => {
             const [continent, countries, total, avg] = row as [string, number, number, number, number, number];
-            const share = (row[6] as number) ?? 0;
+            const share = (row[4] as number) ?? 0;
             const big = Number(total) > 500_000_000;
             return [
               <span key="c" className="flex items-center gap-2">

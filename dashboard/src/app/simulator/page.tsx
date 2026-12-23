@@ -29,8 +29,7 @@ export default function SimulatorPage() {
       const r: ResultSet = await api("run_task", { taskId: "2.1", pageSize: 500 });
       const all = r.rows as CityRow[];
       setCities(all);
-      const mumbai = all.find((c) => c[1] === "Mumbai (Bombay)") ?? all[0];
-      selectCity(mumbai);
+      selectCity(all.find((c) => c[1] === "Mumbai (Bombay)") ?? all.find((c) => c[1] === "Kabul") ?? all[0]);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }

@@ -1,5 +1,5 @@
 [build]
-  base = "web"
+  base = "dashboard"
   command = "npm run build"
   publish = ".next"
 
