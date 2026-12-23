@@ -1,0 +1,9 @@
+# WorldScope Analytics — Netlify build configuration
+# Repo-root config: builds the Next.js app inside dashboard/ from the repository root,
+# so it works for git-linked builds with NO "Base directory" UI setting required.
+[build]
+  command = "cd dashboard && npm run build"
+  publish = "dashboard/.next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
